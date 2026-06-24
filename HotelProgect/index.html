@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гостиница «Царицыно»</title>
+    <!-- Подключаем элегантный шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- ОБЩИЕ СТИЛИ --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: radial-gradient(ellipse at 50% 0%, #1a1a2e 0%, #0d0d1a 70%, #050510 100%);
+            color: #e8e4e0;
+            min-height: 100vh;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- ЗАГОЛОВОК С ЗОЛОТЫМ ГРАДИЕНТОМ --- */
+        .main-header {
+            text-align: center;
+            padding: 70px 30px 50px;
+            background: linear-gradient(165deg, rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0.01));
+            border-radius: 40px;
+            margin-bottom: 60px;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.03), transparent 60%);
+            pointer-events: none;
+        }
+
+        .main-header .hotel-icon {
+            font-size: 3.5em;
+            display: block;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.15));
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+        }
+
+        .main-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #d4af37 0%, #f5e18a 30%, #d4af37 60%, #b8962e 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShine 4s ease-in-out infinite;
+            letter-spacing: 4px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes goldShine {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .main-header .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.3em;
+            color: #b8b0a8;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+            -webkit-text-fill-color: #b8b0a8;
+        }
+
+        .main-header .gold-line {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 20px auto;
+            border-radius: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-header .gold-line::after {
+            content: '◆';
+            color: #d4af37;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.6em;
+        }
+
+        .main-header .address {
+            color: #7a7a8a;
+            font-size: 0.95em;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+            -webkit-text-fill-color: #7a7a8a;
+        }
+
+        /* --- СЕКЦИЯ НОМЕРОВ --- */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 45px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #d4af37, #f5e18a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, #d4af37, transparent);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-bottom: 70px;
+        }
+
+        .room-card {
+            background: linear-gradient(160deg, rgba(30, 30, 50, 0.9), rgba(20, 20, 35, 0.95));
+            border-radius: 24px;
+            padding: 35px 30px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .room-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .room-card:hover::after {
+            opacity: 1;
+        }
+
+        .room-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(212, 175, 55, 0.15);
+            box-shadow: 0 30px 70px rgba(212, 175, 55, 0.08), 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .room-card .room-icon {
+            font-size: 2.8em;
+            display: block;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.1));
+            font-family: 'Playfair Display', serif;
+            color: #d4af37;
+        }
+
+        .room-card .room-badge {
+            display: inline-block;
+            font-size: 0.65em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #d4af37;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 3px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            background: rgba(212, 175, 55, 0.04);
+        }
+
+        .room-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7em;
+            color: #f0ece8;
+            font-weight: 400;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .room-card .room-desc {
+            color: #a8a0a0;
+            font-size: 0.95em;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            font-weight: 300;
+        }
+
+        .room-card .room-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #d4af37, #f5e18a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .room-card .room-price span {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.4em;
+            font-weight: 300;
+            -webkit-text-fill-color: #888;
+            color: #888;
+            letter-spacing: 0.5px;
+        }
+
+        .room-card .room-features {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .room-card .room-features span {
+            font-size: 0.8em;
+            color: #b0a8a0;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 4px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            letter-spacing: 0.3px;
+            transition: all 0.3s;
+        }
+
+        .room-card .room-features span:hover {
+            border-color: rgba(212, 175, 55, 0.15);
+            color: #d4af37;
+        }
+
+        /* --- УСЛУГИ --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            margin-bottom: 70px;
+        }
+
+        .service-item {
+            background: linear-gradient(160deg, rgba(30, 30, 50, 0.6), rgba(20, 20, 35, 0.8));
+            border-radius: 18px;
+            padding: 28px 20px 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .service-item:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.12);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.04);
+        }
+
+        .service-item .service-icon {
+            font-size: 2em;
+            display: block;
+            margin-bottom: 10px;
+            color: #d4af37;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .service-item h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            color: #e8e4e0;
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .service-item p {
+            color: #8a8280;
+            font-size: 0.85em;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        /* --- ОТЗЫВЫ --- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 70px;
+        }
+
+        .review-card {
+            background: linear-gradient(160deg, rgba(30, 30, 50, 0.7), rgba(20, 20, 35, 0.9));
+            border-radius: 20px;
+            padding: 30px 28px;
+            border-left: 3px solid #d4af37;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .review-card:hover {
+            transform: translateX(6px) translateY(-3px);
+            box-shadow: 0 12px 45px rgba(212, 175, 55, 0.05);
+            border-left-color: #f5e18a;
+        }
+
+        .review-card .review-author {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #d4af37;
+            font-size: 1.05em;
+            letter-spacing: 0.5px;
+        }
+
+        .review-card .review-stars {
+            color: #d4af37;
+            font-size: 1.1em;
+            letter-spacing: 2px;
+            margin: 4px 0 10px;
+        }
+
+        .review-card .review-text {
+            color: #c8c0b8;
+            font-size: 0.95em;
+            line-height: 1.7;
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .review-card .review-date {
+            font-size: 0.75em;
+            color: #6a6a7a;
+            margin-top: 12px;
+            display: block;
+        }
+
+        /* --- БРОНИРОВАНИЕ --- */
+        .booking-section {
+            background: linear-gradient(160deg, rgba(25, 25, 45, 0.9), rgba(15, 15, 30, 0.95));
+            border-radius: 28px;
+            padding: 45px 50px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            margin-bottom: 60px;
+            backdrop-filter: blur(8px);
+            transition: all 0.4s ease;
+        }
+
+        .booking-section:hover {
+            border-color: rgba(212, 175, 55, 0.06);
+            box-shadow: 0 20px 70px rgba(212, 175, 55, 0.02);
+        }
+
+        .booking-section .booking-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: 2em;
+            text-align: center;
+            color: #d4af37;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .booking-section .booking-subtitle {
+            text-align: center;
+            color: #7a7a8a;
+            font-size: 0.9em;
+            font-weight: 300;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            align-items: end;
+        }
+
+        .booking-form .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .booking-form label {
+            font-size: 0.75em;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #8a8a9a;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .booking-form input,
+        .booking-form select {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: #e8e4e0;
+            font-size: 0.95em;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            outline: none;
+            backdrop-filter: blur(5px);
+        }
+
+        .booking-form input:focus,
+        .booking-form select:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.04), inset 0 0 30px rgba(212, 175, 55, 0.02);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .booking-form input::placeholder {
+            color: #5a5a6a;
+            font-weight: 300;
+        }
+
+        .booking-form select option {
+            background: #1a1a2e;
+            color: #e8e4e0;
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, #d4af37, #c49a2e);
+            color: #0a0a0a;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 12px;
+            font-size: 0.95em;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.15);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-book:hover {
+            transform: scale(1.04);
+            box-shadow: 0 12px 50px rgba(212, 175, 55, 0.25);
+            background: linear-gradient(135deg, #e0c04a, #d4af37);
+        }
+
+        .btn-book:active {
+            transform: scale(0.96);
+        }
+
+        #bookingMessage {
+            text-align: center;
+            margin-top: 25px;
+            font-weight: 400;
+            font-size: 1em;
+            letter-spacing: 0.5px;
+            min-height: 30px;
+            transition: all 0.3s;
+        }
+
+        /* --- ПОДВАЛ --- */
+        .footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            color: #5a5a6a;
+            font-size: 0.9em;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            margin-top: 10px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .footer .gold-text {
+            color: #d4af37;
+            font-weight: 400;
+        }
+
+        .footer .footer-divider {
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            background: #d4af37;
+            border-radius: 50%;
+            margin: 0 12px;
+            opacity: 0.3;
+        }
+
+        .footer .footer-contact {
+            font-size: 0.85em;
+            color: #6a6a7a;
+            margin-top: 8px;
+        }
+
+        /* --- АНИМАЦИЯ ПОЯВЛЕНИЯ --- */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(35px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .room-card,
+        .service-item,
+        .review-card {
+            animation: fadeUp 0.7s ease forwards;
+        }
+
+        .room-card:nth-child(2) { animation-delay: 0.12s; }
+        .room-card:nth-child(3) { animation-delay: 0.24s; }
+        .service-item:nth-child(n+4) { animation-delay: 0.1s; }
+        .review-card:nth-child(2) { animation-delay: 0.12s; }
+        .review-card:nth-child(3) { animation-delay: 0.24s; }
+
+        /* --- АДАПТИВНОСТЬ --- */
+        @media (max-width: 768px) {
+            .main-header h1 { font-size: 2.5em; }
+            .main-header { padding: 40px 20px 30px; }
+            .section-title { font-size: 1.8em; }
+            .rooms-grid { grid-template-columns: 1fr; gap: 25px; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .booking-section { padding: 30px 20px; }
+            .booking-form { grid-template-columns: 1fr; gap: 15px; }
+            .container { padding: 0 10px; }
+            .room-card .room-price { font-size: 1.8em; }
+        }
+
+        @media (max-width: 480px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .main-header h1 { font-size: 2em; }
+            .main-header .subtitle { font-size: 1em; }
+            .room-card { padding: 25px 20px; }
+            .review-card { padding: 22px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ==================== ЗАГОЛОВОК ==================== -->
+        <header class="main-header">
+            <span class="hotel-icon">✦</span>
+            <h1>Гостиница «Царицыно»</h1>
+            <div class="gold-line"></div>
+            <p class="subtitle">Изысканный отдых в атмосфере столичного величия</p>
+            <p class="address">Москва, Царицынский проезд, 1  |  info@tsaritsyno.ru</p>
+        </header>
+
+        <!-- ==================== НОМЕРА ==================== -->
+        <h2 class="section-title">Номера</h2>
+        <div class="rooms-grid">
+
+            <div class="room-card">
+                <span class="room-icon">◈</span>
+                <span class="room-badge">Популярный</span>
+                <h3>Стандарт</h3>
+                <p class="room-desc">Уютная комната для одного или двоих. Идеальный выбор для деловой поездки или короткого отдыха.</p>
+                <div class="room-price">3 500 ₽ <span>/ сутки</span></div>
+                <div class="room-features">
+                    <span>Wi-Fi</span>
+                    <span>Ванная</span>
+                    <span>TV</span>
+                    <span>Халат</span>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <span class="room-icon">◈</span>
+                <span class="room-badge">Семейный</span>
+                <h3>Комфорт</h3>
+                <p class="room-desc">Просторный номер с гостиной зоной. Отличное решение для семейного отдыха и длительного проживания.</p>
+                <div class="room-price">5 200 ₽ <span>/ сутки</span></div>
+                <div class="room-features">
+                    <span>Wi-Fi</span>
+                    <span>Ванная</span>
+                    <span>TV</span>
+                    <span>Кофе</span>
+                    <span>Фен</span>
+                </div>
+            </div>
+
+            <div class="room-card">
+                <span class="room-icon">◈</span>
+                <span class="room-badge">Премиум</span>
+                <h3>Люкс</h3>
+                <p class="room-desc">Эксклюзивный номер с панорамным видом, джакузи и персональным обслуживанием. Истинная роскошь.</p>
+                <div class="room-price">8 900 ₽ <span>/ сутки</span></div>
+                <div class="room-features">
+                    <span>Wi-Fi</span>
+                    <span>Джакузи</span>
+                    <span>TV</span>
+                    <span>Кофе</span>
+                    <span>Мини-бар</span>
+                    <span>Вид</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================== УСЛУГИ ==================== -->
+        <h2 class="section-title">Услуги и удобства</h2>
+        <div class="services-grid">
+            <div class="service-item">
+                <span class="service-icon">Ресторан</span>
+                <h4>Ресторан</h4>
+                <p>Изысканные блюда европейской и русской кухни, завтраки «шведский стол»</p>
+            </div>
+            <div class="service-item">
+                <span class="service-icon">SPA</span>
+                <h4>SPA & Wellness</h4>
+                <p>Массаж, сауна, хаммам, уходовые процедуры для полного восстановления</p>
+            </div>
+            <div class="service-item">
+                <span class="service-icon">Парковка</span>
+                <h4>Парковка</h4>
+                <p>Охраняемая наземная и подземная парковка для гостей отеля</p>
+            </div>
+            <div class="service-item">
+                <span class="service-icon">Фитнес</span>
+                <h4>Фитнес-зал</h4>
+                <p>Современное оборудование, панорамные окна, персональные тренировки</p>
+            </div>
+            <div class="service-item">
+                <span class="service-icon">Конференции</span>
+                <h4>Конференц-зал</h4>
+                <p>Переговорные комнаты и залы для мероприятий до 100 человек</p>
+            </div>
+            <div class="service-item">
+                <span class="service-icon">Pet</span>
+                <h4>Pet-friendly</h4>
+                <p>Размещение с домашними питомцами (дополнительные условия)</p>
+            </div>
+        </div>
+
+        <!-- ==================== ОТЗЫВЫ ==================== -->
+        <h2 class="section-title">Отзывы гостей</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-author">Анна Михайлова</div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">«Провели здесь выходные — и это было волшебно! Атмосфера, обслуживание, завтраки — всё на высшем уровне. Обязательно вернемся летом.»</div>
+                <span class="review-date">— 12 апреля 2026</span>
+            </div>
+            <div class="review-card">
+                <div class="review-author">Дмитрий Белов</div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">«Останавливаюсь здесь по работе уже третий раз. Всегда безупречно чисто, тихо, отличный Wi-Fi. Персонал очень внимательный.»</div>
+                <span class="review-date">— 5 апреля 2026</span>
+            </div>
+            <div class="review-card">
+                <div class="review-author">Екатерина Громова</div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">«Номер люкс — это просто сказка! Вид на город завораживает, джакузи расслабляет после долгой дороги. Спасибо за чудесный отдых!»</div>
+                <span class="review-date">— 28 марта 2026</span>
+            </div>
+        </div>
+
+        <!-- ==================== БРОНИРОВАНИЕ ==================== -->
+        <div class="booking-section">
+            <div class="booking-title">Забронировать номер</div>
+            <div class="booking-subtitle">Оставьте заявку, и мы свяжемся с вами в течение 15 минут</div>
+
+            <form class="booking-form" id="bookingForm">
+                <div class="form-group">
+                    <label for="checkin">Дата заезда</label>
+                    <input type="date" id="checkin" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkout">Дата выезда</label>
+                    <input type="date" id="checkout" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Гости</label>
+                    <select id="guests">
+                        <option value="1">1 гость</option>
+                        <option value="2" selected>2 гостя</option>
+                        <option value="3">3 гостя</option>
+                        <option value="4">4 гостя</option>
+                        <option value="5">5 гостей</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="roomType">Тип номера</label>
+                    <select id="roomType">
+                        <option value="Стандарт">Стандарт</option>
+                        <option value="Комфорт">Комфорт</option>
+                        <option value="Люкс">Люкс</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-book">Отправить заявку</button>
+            </form>
+            <div id="bookingMessage"></div>
+        </div>
+
+        <!-- ==================== ПОДВАЛ ==================== -->
+        <footer class="footer">
+            <p>
+                <span class="gold-text">Гостиница «Царицыно»</span>
+                <span class="footer-divider"></span>
+                2026
+                <span class="footer-divider"></span>
+                Все права защищены
+            </p>
+            <p class="footer-contact">
+                +7 (495) 123-45-67  |  info@tsaritsyno.ru  |  Круглосуточно
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // ===== ОБРАБОТКА ФОРМЫ БРОНИРОВАНИЯ =====
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const guests = document.getElementById('guests').value;
+            const room = document.getElementById('roomType').value;
+            const msg = document.getElementById('bookingMessage');
+
+            if (!checkin || !checkout) {
+                msg.innerHTML = 'Укажите даты заезда и выезда';
+                msg.style.color = '#d4af37';
+                msg.style.opacity = '1';
+                return;
+            }
+
+            msg.innerHTML = 'Бронирование подтверждено!<br>' +
+                '<span style="font-size:0.85em;color:#b0a8a0;">' +
+                'Номер «' + room + '», ' + guests + ' гостя(ей), ' + checkin + ' — ' + checkout +
+                '</span>';
+            msg.style.color = '#d4af37';
+            msg.style.opacity = '1';
+
+            setTimeout(() => {
+                msg.style.opacity = '0';
+                setTimeout(() => { msg.innerHTML = ''; msg.style.opacity = '1'; }, 500);
+            }, 7000);
+        });
+    </script>
+
+</body>
+</html>
